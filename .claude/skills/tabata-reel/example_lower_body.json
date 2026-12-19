@@ -1,0 +1,4 @@
+{"src": "/path/to/TABATA_1.mp4",
+ "work": [[7.5, 27.5], [37.5, 57.5], [67.5, 87.5], [97.5, 117.5]],
+ "moves": ["SQUAT REACH", "SUMO SQUAT + SIDE REACH", "SIDE LUNGE REACH (LEFT)", "SIDE LUNGE REACH (RIGHT)"],
+ "end": 124.7, "card_start": 121.7, "notifications": [[59.90, 60.42]]}
