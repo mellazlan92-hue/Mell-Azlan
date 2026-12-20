@@ -24,6 +24,8 @@ SUBTITLE = CFG.get("subtitle", "Peha & punggung • tanpa alat")
 SETS_TEXT = CFG.get("sets_text", "BUAT 4 SET")
 DONE_START = WORK[-1][1]
 CARD_START = CFG["card_start"]                  # source second the close-up / end card starts
+CTA_MAIN = CFG.get("cta_main", 'KOMEN "DONE" BILA DAH HABIS')   # comment CTA shown in the first ~4 s
+CTA_SUB = CFG.get("cta_sub", "")                 # optional second line, e.g. "aku DM jadual 7 hari percuma"
 NOTIFS = CFG.get("notifications", [])           # [[a, b], ...] source seconds of notification sounds to remove
 BROWN = (58, 43, 39)
 CREAM = (240, 238, 234)
@@ -162,6 +164,17 @@ def make_card():
     pill(L, 480, 1395, "@mellazlan", font(INTER_SB, 44), BROWN, CREAM + (235,), center=True)
     return L
 
+def make_early_comment():
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    f = font(INTER_B, 46)
+    d = ImageDraw.Draw(L)
+    while text_size(d, CTA_MAIN, f)[0] > 760 and f.size > 28:
+        f = font(INTER_B, f.size - 2)
+    pill(L, 500, 1290, CTA_MAIN, f, WHITE, BROWN + (245,), padx=34, pady=18, center=True)
+    if CTA_SUB:
+        pill(L, 500, 1395, CTA_SUB, font(INTER_SB, 34), BROWN, CREAM + (230,), center=True)
+    return L
+
 def make_early_follow():
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pill(L, 470, 1290, "FOLLOW @mellazlan", font(INTER_B, 46), WHITE, BROWN + (245,), padx=34, pady=18, center=True)
@@ -202,11 +215,14 @@ DONE = make_done()
 CARD = make_card()
 FOLLOW = make_follow_cta()
 EARLY = make_early_follow()
+COMMENT = make_early_comment()
 MOVELISTS = {i: make_movelist(i) for i in range(len(MOVES))}
 
 def overlay_for(t):
     ts = S0 + t
     L = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if t < TITLE_END + 1.0:
+        L.alpha_composite(COMMENT)
     if t < TITLE_END:
         L.alpha_composite(TITLE)
         n = str(int(math.ceil(TITLE_END - t - 1e-6)))
@@ -223,7 +239,7 @@ def overlay_for(t):
     draw_timer(L, kind, rnd, rem, tot)
     if t < TITLE_END + 0.9:
         shadow_text(L, (540, 640), "GO!", font(ANTON, 190), BROWN, shadow=(255, 255, 255, 200))
-    if 4.0 <= t < 9.0:
+    if TITLE_END + 1.0 <= t < TITLE_END + 6.0:
         L.alpha_composite(EARLY)
     if kind == "rest":
         k = int((ts - WORK[rnd - 1][1]) * FPS)
