@@ -13,7 +13,9 @@ Talk to her in casual Malay. Move names on screen are English. Don't show comman
 - Title on screen from frame 0 (it is the cover): Anton dark brown `TITLE1` / `TITLE2`, cream pill subtitle (spell **"Peha"**, not "Paha").
 - Don't cut tight to GO: start 3 s before the first GO and show **3, 2, 1, GO!** with beeps.
 - Song **loud** during the countdown (to catch attention). Never muffle the start.
-- "FOLLOW @mellazlan / untuk lebih banyak workout di rumah" a few seconds after GO (output 4–9 s), plus a small follow pill in rest 2.
+- **Comment CTA in the first ~4 s** (frame 0 until 1 s after GO), bottom band: `cta_main` (+ optional `cta_sub`). Default `KOMEN "DONE" BILA DAH HABIS`; for an offer reel use e.g. `KOMEN "TABATA"` / `aku DM jadual 7 hari percuma`. Reason: on the Lower Body reel almost nobody watched past ~20 s, so the end-of-video "Komen DONE" was never seen (0 comments from 1,248 views).
+- Then "FOLLOW @mellazlan / untuk lebih banyak workout di rumah" for 5 s, plus a small follow pill in rest 2.
+- Filming tip to pass on: during the 3-2-1 countdown she should already move a little (march in place, shake out) so the first frame isn't static — skip rate rose to 45% once the reel reached cold audiences.
 
 **Workout**
 - Tabata = **20 s work / 10 s rest**. Find GO times from when she starts moving, not only from the song: her songs rise ~2.5 s before GO, which once made the rest look like 7.5 s.
@@ -45,7 +47,7 @@ Talk to her in casual Malay. Move names on screen are English. Don't show comman
    `python3 -I scripts/render_tabata.py cfg.json prev/p 0.3,3.3,25,114`
    and check them with the unsafe zones and the 100 px side margins marked.
 7. Full render: `python3 -I scripts/render_tabata.py cfg.json OUT.mp4` (about 3 min for 2 min of video). Delete the `OUT.mp4*.wav` temp files after.
-8. Send the video with a caption draft (title line, "Buat 4 set: repeat video ni 3x lagi", move list, "Dah habis? Komen DONE 💪🏻", save + follow line, hashtags), then remind her of the next step in her IG grid plan.
+8. Send the video with a caption draft whose **first line carries the comment CTA** (same keyword as `cta_main`), then title line, "Buat 4 set: repeat video ni 3x lagi", move list, save + follow line, hashtags. Also give a comment for her to post and pin (e.g. "Siapa nak jadual 7 hari? Komen TABATA 👇🏻"). Then remind her of the next step in her IG grid plan.
 
 ## Config keys
 
@@ -58,6 +60,7 @@ Talk to her in casual Malay. Move names on screen are English. Don't show comman
 | `card_start` | source second the end card starts (thumbs-up close-up) |
 | `notifications` | optional `[[a, b], ...]` source seconds to clean |
 | `start` | optional, default 3 s before the first GO |
+| `cta_main`, `cta_sub` | optional early comment CTA (default `KOMEN "DONE" BILA DAH HABIS`, no sub line) |
 | `title1`, `title2`, `subtitle`, `sets_text` | optional text (defaults: LOWER BODY / TABATA 2 MINIT / Peha & punggung • tanpa alat / BUAT 4 SET) |
 
 Needs ffmpeg, numpy and Pillow (with raqm), Inter font (`/usr/share/fonts/opentype/inter`) and Noto Color Emoji. Anton is bundled in `scripts/`.
